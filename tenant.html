@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tenant Dashboard - Mall Management System</title>
+    <link rel="stylesheet" href="tenant.css">
+</head>
+
+<body>
+
+    <!-- LOADING -->
+    <div id="loadingMessage">
+        Loading your tenant account...
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="logo">
+            Mall Management
+        </div>
+
+        <ul>
+            <li><a href="#" class="active">Dashboard</a></li>
+            <li><a href="#myShop">My Shop</a></li>
+            <li><a href="#myRent">My Rent</a></li>
+            <li><a href="#payments">Payments</a></li>
+            <li><a href="#maintenance">Maintenance</a></li>
+            <li><a href="#notices">Notices</a></li>
+            <li><a href="#myAccount">My Profile</a></li>
+        </ul>
+
+        <div class="logout">
+            <a href="#" id="logoutButton">Logout</a>
+        </div>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+
+            <div>
+                <h1>Tenant Dashboard</h1>
+
+                <p>
+                    Welcome back,
+                    <span id="welcomeName">Tenant</span>
+                </p>
+            </div>
+
+            <div class="profile">
+                👤 <span id="profileName">Tenant</span>
+            </div>
+
+        </div>
+
+        <!-- SUMMARY CARDS -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>Account Status</h3>
+                <div class="value paid">Active</div>
+            </div>
+
+            <div class="card">
+                <h3>Shop</h3>
+                <div class="value" id="shopNumber">Not Assigned</div>
+            </div>
+
+            <div class="card">
+                <h3>Registration Date</h3>
+                <div class="value" id="registrationDate">Today</div>
+            </div>
+
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content-grid">
+
+            <!-- LEFT COLUMN -->
+            <div>
+
+                <!-- ACCOUNT INFORMATION -->
+                <div class="section" id="myAccount">
+
+                    <h2>My Account</h2>
+
+                    <div class="shop-info">
+
+                        <div class="info-box">
+                            <small>Full Name</small>
+                            <strong id="accountName">Tenant</strong>
+                        </div>
+
+                        <div class="info-box">
+                            <small>Email</small>
+                            <strong id="accountEmail">Not available</strong>
+                        </div>
+
+                        <div class="info-box">
+                            <small>Account Type</small>
+                            <strong>Tenant</strong>
+                        </div>
+
+                        <div class="info-box">
+                            <small>Registration Date</small>
+                            <strong id="accountRegistrationDate">
+                                Today
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SHOP INFORMATION -->
+                <div class="section" id="myShop">
+
+                    <h2>My Shop</h2>
+
+                    <div class="shop-info">
+
+                        <div class="info-box">
+                            <small>Shop Number</small>
+                            <strong id="shopNumberDetails">
+                                Not Assigned
+                            </strong>
+                        </div>
+
+                        <div class="info-box">
+                            <small>Floor</small>
+                            <strong id="shopFloor">
+                                Not Assigned
+                            </strong>
+                        </div>
+
+                        <div class="info-box">
+                            <small>Business Name</small>
+                            <strong id="businessName">
+                                Not Assigned
+                            </strong>
+                        </div>
+
+                        <div class="info-box">
+                            <small>Shop Status</small>
+                            <strong id="shopStatus">
+                                Awaiting Assignment
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <p style="margin-top:20px; color:#777;">
+                        Your shop details are provided by the
+                        mall administrator.
+                    </p>
+
+                </div>
+
+                <!-- RENT -->
+                <div class="section" id="myRent">
+
+                    <h2>My Rent</h2>
+
+                    <div class="shop-info">
+
+                        <div class="info-box">
+                            <small>Monthly Rent</small>
+                            <strong id="leaseRent">
+                                Not Available
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <p style="margin-top:15px; color:#777;">
+                        Your monthly rent is set by the
+                        mall administrator.
+                    </p>
+
+                </div>
+
+                <!-- MAINTENANCE -->
+                <div class="section" id="maintenance">
+
+                    <h2>Maintenance Requests</h2>
+
+                    <form id="ticketForm">
+
+                        <h3>Report a Maintenance Issue</h3>
+
+                        <input
+                            type="text"
+                            id="ticketTitle"
+                            placeholder="Issue (e.g. Leaking Tap)"
+                            required
+                        >
+
+                        <textarea
+                            id="ticketDesc"
+                            placeholder="Describe the problem..."
+                            required
+                        ></textarea>
+
+                        <button type="submit">
+                            Submit Maintenance Request
+                        </button>
+
+                        <p id="ticketMessage" role="status"></p>
+
+                    </form>
+
+                    <h3>My Requests</h3>
+
+                    <div id="ticketsList">
+                        No maintenance requests yet.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div>
+
+                <!-- PAYMENTS -->
+                <section id="payments" class="section">
+
+                    <h2>Payments</h2>
+
+                    <div class="payment-card">
+
+                        <h3>Report a Payment</h3>
+
+                        <p>
+                            Submit your payment details for
+                            verification by the mall administrator.
+                        </p>
+
+                        <form id="paymentForm">
+
+                            <label for="paymentAmount">
+                                Amount Paid (KSh)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="paymentAmount"
+                                min="1"
+                                step="0.01"
+                                value="15000"
+                                required
+                            >
+
+                            <label for="paymentMethod">
+                                Payment Method
+                            </label>
+
+                            <select id="paymentMethod" required>
+                                <option value="Cash">Cash</option>
+                                <option value="M-Pesa">M-Pesa</option>
+                                <option value="Bank Transfer">
+                                    Bank Transfer
+                                </option>
+                            </select>
+
+                            <label for="receiptNumber">
+                                Receipt / Transaction Number (Optional)
+                            </label>
+
+                            <input
+                                type="text"
+                                id="receiptNumber"
+                                placeholder="Enter receipt number if available"
+                            >
+
+                            <label for="paymentDate">
+                                Date Paid
+                            </label>
+
+                            <input
+                                type="date"
+                                id="paymentDate"
+                                required
+                            >
+
+                            <button
+                                type="submit"
+                                id="submitPaymentButton"
+                            >
+                                Submit Payment Report
+                            </button>
+
+                            <p id="paymentMessage" role="status"></p>
+
+                        </form>
+
+                    </div>
+
+                    <div class="payment-card">
+
+                        <h3>Payment History</h3>
+
+                        <div class="table-responsive">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>Amount</th>
+                                        <th>Method</th>
+                                        <th>Receipt</th>
+                                        <th>Date Paid</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="paymentHistory">
+                                    <tr>
+                                        <td colspan="5">
+                                            Loading payments...
+                                        </td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- MALL ANNOUNCEMENTS -->
+                <div class="section" id="notices">
+
+                    <h2>Mall Announcements</h2>
+
+                    <div id="announcementsList">
+                        No announcements available.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="tenant.js"></script>
+
+</body>
+</html>

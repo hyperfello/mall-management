@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMMS | Owner Dashboard</title>
+  <link rel="stylesheet" href="owner.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>
+          <strong>SMMS</strong>
+          <small>Mall Management</small>
+        </div>
+      </div>
+
+      <div class="side-label">MAIN MENU</div>
+      <nav class="navigation">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="shops"><span>▤</span> Shops</button>
+        <button class="nav-link" data-page="tenants"><span>♙</span> Tenants</button>
+        <button class="nav-link" data-page="billing"><span>▣</span> Billing &amp; Rent</button>
+        <button class="nav-link" data-page="payments"><span>↔</span> Payments</button>
+        <button class="nav-link" data-page="maintenance"><span>⚒</span> Maintenance</button>
+        <button class="nav-link" data-page="notices"><span>▧</span> Notices</button>
+        <button class="nav-link" data-page="reports"><span>▥</span> Reports</button>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="user-mini">
+          <div class="avatar" id="ownerAvatar">O</div>
+          <div class="user-mini-text">
+            <strong id="ownerName">Mall Owner</strong>
+            <small>Administrator</small>
+          </div>
+        </div>
+        <button id="logoutButton" class="logout-button">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">MALL ADMINISTRATION</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="status-dot"></span>
+          <span class="online-label">Owner account</span>
+        </div>
+      </header>
+
+      <div id="noticeBar" class="notice-bar hidden" role="status"></div>
+
+      <section class="page active" id="dashboardPage">
+        <div class="welcome-row">
+          <div>
+            <h2>Welcome back, <span id="welcomeName">Owner</span></h2>
+            <p>Here is an overview of your mall.</p>
+          </div>
+          <button class="button button-primary" data-open-page="shops">＋ Manage shops</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top"><span>Total shops</span><span class="stat-icon">▤</span></div>
+            <strong id="totalShops">0</strong><small>Registered shops</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Occupied shops</span><span class="stat-icon">✓</span></div>
+            <strong id="occupiedShops">0</strong><small>Currently assigned</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Vacant shops</span><span class="stat-icon">⌂</span></div>
+            <strong id="vacantShops">0</strong><small>Available for tenants</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Monthly rent</span><span class="stat-icon">KSh</span></div>
+            <strong id="monthlyRent">KSh 0</strong><small>Expected from assigned shops</small>
+          </article>
+        </div>
+
+        <div class="content-card">
+          <div class="card-heading">
+            <div><h3>Shop overview</h3><p>Recent shop and tenant assignments</p></div>
+            <button class="button button-light" data-open-page="shops">View all shops</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Shop</th><th>Floor</th><th>Tenant</th><th>Business</th><th>Monthly rent</th><th>Status</th></tr></thead>
+              <tbody id="dashboardShopBody"><tr><td colspan="6" class="empty-cell">Loading shops...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="shopsPage">
+        <div class="page-intro">
+          <div><h2>Shop management</h2><p>Add shop records and assign vacant shops to tenants.</p></div>
+          <button class="button button-primary" id="showAddShopButton">＋ Add shop</button>
+        </div>
+
+        <div id="addShopPanel" class="content-card form-panel hidden">
+          <div class="card-heading"><div><h3>Add a shop</h3><p>Enter the details for a shop in this mall.</p></div>
+            <button type="button" id="closeAddShopButton" class="icon-button" aria-label="Close form">×</button>
+          </div>
+          <form id="shopForm" class="form-grid">
+            <label>Shop name<input id="newShopName" name="shopName" placeholder="e.g. Shop A-015" required maxlength="80"></label>
+            <label>Shop number<input id="newShopNumber" name="shopNumber" placeholder="e.g. A-015" required maxlength="20"></label>
+            <label>Floor<input id="newShopFloor" name="floor" type="text" placeholder="e.g. Ground floor" required maxlength="40"></label>
+            <label>Monthly rent (KSh)<input id="newShopRent" name="rent" type="number" min="0" step="1" placeholder="25000" required></label>
+            <div class="form-actions"><button class="button button-primary" type="submit" id="saveShopButton">Save shop</button><button class="button button-light" type="button" id="cancelAddShopButton">Cancel</button></div>
+            <p id="shopMessage" class="form-message" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="content-card">
+          <div class="card-heading">
+            <div><h3>All shops</h3><p id="shopCountLabel">0 shops</p></div>
+            <input class="search-input" id="shopSearch" type="search" placeholder="Search shops..." aria-label="Search shops">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Shop</th><th>Floor</th><th>Tenant</th><th>Business</th><th>Monthly rent</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="shopBody"><tr><td colspan="7" class="empty-cell">Loading shops...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="tenantsPage">
+        <div class="page-intro"><div><h2>Tenant management</h2><p>Review registered tenant accounts and assign shops.</p></div></div>
+        <div class="content-card">
+          <div class="card-heading"><div><h3>Registered tenants</h3><p id="tenantCountLabel">0 tenants</p></div>
+            <input class="search-input" id="tenantSearch" type="search" placeholder="Search tenants..." aria-label="Search tenants">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Business</th><th>Shop</th><th>Email</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="tenantBody"><tr><td colspan="6" class="empty-cell">Loading tenants...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="billingPage">
+        <div class="page-intro"><div><h2>Billing &amp; rent</h2><p>View the monthly rent recorded for each shop assignment.</p></div></div>
+        <div class="content-card"><div class="table-wrap">
+          <table><thead><tr><th>Tenant</th><th>Shop</th><th>Monthly rent</th><th>Payment status</th><th>Outstanding balance</th></tr></thead>
+            <tbody id="billingBody"><tr><td colspan="5" class="empty-cell">Loading rent records...</td></tr></tbody>
+          </table>
+        </div></div>
+        <p class="helper-text">This page displays the rent values currently stored in Firestore. It does not process payments.</p>
+      </section>
+
+      <section class="page" id="paymentsPage">
+        <div class="page-intro"><div><h2>Payments</h2><p>Payment records will appear here when payment recording is implemented.</p></div></div>
+        <div class="content-card empty-state"><div class="empty-state-icon">↔</div><h3>Payment records</h3><p>This section is ready for future payment history. No payment transaction is processed by this version.</p></div>
+      </section>
+
+      <section class="page" id="maintenancePage">
+        <div class="page-intro"><div><h2>Maintenance requests</h2><p>Review maintenance reports submitted by tenants.</p></div></div>
+        <div class="content-card">
+          <div class="card-heading"><div><h3>Tenant requests</h3><p>Open and previously submitted requests</p></div><button class="button button-light" id="refreshMaintenanceButton">Refresh</button></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Request</th><th>Tenant</th><th>Shop</th><th>Description</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="maintenanceBody"><tr><td colspan="7" class="empty-cell">Loading maintenance requests...</td></tr></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section class="page" id="noticesPage">
+        <div class="page-intro"><div><h2>Notices</h2><p>General mall announcements can be managed here in a future update.</p></div></div>
+        <div class="content-card empty-state"><div class="empty-state-icon">▧</div><h3>Mall notices</h3><p>Notice creation and tenant notifications have not been connected yet.</p></div>
+      </section>
+
+      <section class="page" id="reportsPage">
+        <div class="page-intro"><div><h2>Reports</h2><p>A quick summary of shop occupancy and recorded rent.</p></div></div>
+        <div class="stats-grid report-grid">
+          <article class="stat-card"><div class="stat-top"><span>Occupancy rate</span><span class="stat-icon">%</span></div><strong id="occupancyRate">0%</strong><small>Occupied shops divided by all shops</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Expected monthly rent</span><span class="stat-icon">KSh</span></div><strong id="reportRent">KSh 0</strong><small>Rent from assigned shops</small></article>
+        </div>
+      </section>
+
+      <section class="page" id="settingsPage">
+        <div class="page-intro"><div><h2>Settings</h2><p>Basic account information for the signed-in mall owner.</p></div></div>
+        <div class="content-card settings-card"><div class="settings-avatar" id="settingsAvatar">O</div><div><h3 id="settingsName">Mall Owner</h3><p id="settingsEmail">—</p><span class="pill pill-green">Owner account</span></div></div>
+        <p class="helper-text">Owner account details are read from the users collection. Change account credentials through Firebase Authentication.</p>
+      </section>
+    </main>
+  </div>
+
+  <div id="assignModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="assignTitle">
+    <div class="modal-card">
+      <div class="card-heading"><div><h3 id="assignTitle">Assign a shop</h3><p id="assignTenantLabel">Select a vacant shop for this tenant.</p></div><button type="button" id="closeAssignButton" class="icon-button" aria-label="Close">×</button></div>
+      <form id="assignForm">
+        <input type="hidden" id="assignTenantId">
+        <label>Available shop<select id="shopSelect" required><option value="">Choose a vacant shop</option></select></label>
+        <p id="assignMessage" class="form-message" aria-live="polite"></p>
+        <div class="form-actions"><button class="button button-primary" type="submit" id="confirmAssignButton">Assign shop</button><button class="button button-light" type="button" id="cancelAssignButton">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="owner.js"></script>
+</body>
+</html>

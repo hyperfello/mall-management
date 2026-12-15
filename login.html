@@ -1,0 +1,131 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMMS | Login</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <!-- Logo / Brand -->
+            <div class="brand">
+                <div class="brand-icon">M</div>
+
+                <div>
+                    <h1>Shopping Mall</h1>
+                    <p>Management System</p>
+                </div>
+            </div>
+
+            <!-- Welcome -->
+            <div class="welcome">
+                <h2>Welcome Back</h2>
+                <p>Sign in to manage your mall operations.</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                    <small id="emailError"></small>
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                    <small id="passwordError"></small>
+                </div>
+
+
+                <!-- Options -->
+                <div class="login-options">
+
+                    <label>
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+
+                    <button
+                        type="button"
+                        id="forgotPassword"
+                        class="forgot-btn"
+                    >
+                        Forgot password?
+                    </button>
+
+                </div>
+
+
+                <!-- Login Button -->
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="login-button"
+                >
+                    Login
+                </button>
+
+
+                <!-- Message -->
+                <p id="message"></p>
+
+                <p class="signup-text">
+    Don't have an account?
+    <a href="contact-admin.html">Contact the mall administrator</a>
+</p>
+
+            </form>
+
+
+            <!-- Access information -->
+            <div class="access-info">
+                <span></span>
+                Authorized access for Administrators and Tenants
+            </div>
+
+        </div>
+
+    </div>
+   <script type="module" src="script.js"></script>
+
+</body>
+</html>
+```
